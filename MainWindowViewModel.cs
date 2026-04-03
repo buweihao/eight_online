@@ -223,6 +223,10 @@ namespace BoardCardControl
                 // 1. 根据枚举选择对应的 ViewModel 实例
                 ActivatePositioningCameraViewModel vm = null;
                 string testSTring = string.Empty;
+
+                // 1. 增加高精度计时器
+                Stopwatch sw = Stopwatch.StartNew();
+
                 var isTEST = _configHelper.GetValue("isTEST");
                 switch (positioningCameraCode)
                 {
@@ -263,8 +267,18 @@ namespace BoardCardControl
                     // 定义回调
                     Action<ClientData> handler = (data) =>
                     {
-                        receivedDataStr = data.Value;
-                        waitHandle.Set();
+                        Console.WriteLine("");
+                        Console.WriteLine("");
+                        Console.WriteLine("");
+                        Console.WriteLine("");
+
+                        Console.WriteLine(data.Action);
+                        // 仅当收到预期回复时才放行
+                        if (data.Action.Contains("SHOT") || data.Action == "Result")
+                        {
+                            receivedDataStr = data.Value;
+                            waitHandle.Set();
+                        }
                     };
 
                     try
@@ -272,19 +286,20 @@ namespace BoardCardControl
                         vm.OnMessageReceived += handler; // 订阅事件
 
                         vm.ActionText = "SHOT";
-                        vm.ValueText = "0"; // 避免空值校验拦截
+                        vm.ValueText = string.IsNullOrWhiteSpace(fileName) ? "0" : fileName;
 
                         if (isTEST == "1")
                         {
                             vm.ActionText = "SHOT_TEST";
                             vm.ValueText = testSTring; // 避免空值校验拦截
                         }
+                        MyLogAService.Info($"[发送] 准备触发相机 {positioningCameraCode}, 相片名:{vm.ValueText}");
                         vm.Send();
 
                         // 等待 2000ms
                         if (!waitHandle.WaitOne(10000))
                         {
-                            vm.AppendLog($"[超时] 相机 {positioningCameraCode} 超过10秒未回复");
+                            MyLogAService.Info($"[超时] 相机 {positioningCameraCode} 超过10秒未回复");
                             return false;
                         }
                     }
@@ -308,7 +323,8 @@ namespace BoardCardControl
                                 ZData = new double[] { vals[0], vals[1], vals[2] },
                                 FData = new double[] { vals[3], vals[4], vals[5] }
                             };
-                            vm.AppendLog($"[成功] 获取到坐标: {receivedDataStr}");
+                            vm.AppendLog($"[成功] 相机 {positioningCameraCode} 获取坐标: {receivedDataStr}, 相片名:{fileName}, 通信+处理总耗时: {sw.ElapsedMilliseconds}ms");
+                            MyLogAService.Info($"[成功] 相机 {positioningCameraCode} 获取坐标: {receivedDataStr}, 相片名:{fileName}, 通信+处理总耗时: {sw.ElapsedMilliseconds}ms");
                             return true;
                         }
                     }
