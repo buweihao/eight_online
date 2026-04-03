@@ -1,0 +1,35 @@
+﻿{
+  "ServeBoardCardIP": "169.254.137.152",
+  "ServeBoardCardIP_": "127.0.0.1",
+  "ServeBoardCardPort": "8008",
+  "ServeBoardCardCameraPort": "8007",
+  "BoardCardIP": "169.254.137.151",
+  "BoardCardIP_": "127.0.0.1",
+  "PLCIP": "169.254.137.10",
+  "PLCPort": "3050",
+  "InspectCameraDelayTime": "100",
+  "ActivatePositioningCameraDelayTime": "3000",
+  "isTEST": "0",
+  "activatePositioningCameraViewModelA0UpIP": "169.254.137.123",
+  "activatePositioningCameraViewModelA0DnPort": "5555",
+
+  "activatePositioningCameraViewModelA0DnIP": "169.254.137.123",
+  "activatePositioningCameraViewModelA0UpPort": "5553",
+
+  "activatePositioningCameraViewModelB0UpIP": "169.254.137.123",
+  "activatePositioningCameraViewModelB0UpPort": "5554",
+
+  "activatePositioningCameraViewModelB0DnIP": "169.254.137.123",
+  "activatePositioningCameraViewModelB0DnPort": "5552",
+
+  "InspectionCameraViewModelAIP": "169.254.137.000",
+  "InspectionCameraViewModelAPort": "0000",
+
+  "InspectionCameraViewModelBIP": "169.254.137.000",
+  "InspectionCameraViewModelBPort": "0000",
+
+  "dbIP": "127.0.0.1",
+  "dbPort": "8888",
+  "dbTimeout": "2000",
+  "isDbTest": "0"
+}

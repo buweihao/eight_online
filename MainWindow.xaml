@@ -1,0 +1,99 @@
+﻿<Window x:Class="BoardCardControl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BoardCardControl"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="850" Width="1200">
+
+    <Window.Resources>
+        <Style x:Key="StatusLightStyle" TargetType="Ellipse">
+            <Setter Property="Width" Value="20"/>
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="Stroke" Value="Gray"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Fill" Value="#FFDDDDDD"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
+                    <Setter Property="Fill" Value="LimeGreen"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="Lime" BlurRadius="8" ShadowDepth="0" Opacity="0.6"/>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <local:LogPanelControl Grid.Row="0" x:Name="MyLogPanelControl" 
+                               MyUnitData="{Binding MyUnitData, Mode=TwoWay}"
+                               MyBoardCard_="{Binding MyBoardCard_, Mode=TwoWay}"/>
+
+        <Button Grid.Row="0" Click="Button_Click_1" Visibility="Collapsed"/>
+
+        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#DDDDDD" BorderThickness="0,1,0,0" Padding="5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="数据库:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="数据库连接状态"
+                             Tag="{Binding IsDbConnected}"/>
+                </StackPanel>
+
+
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="相机A0Up:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="相机A0Up连接状态"
+                             Tag="{Binding IsCameraA0UpConnected}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="相机A0Dn:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="相机A0Dn连接状态"
+                             Tag="{Binding IsCameraA0DnConnected}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="相机B0Up:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="相机B0Up连接状态"
+                             Tag="{Binding IsCameraB0UpConnected}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="相机B0Dn:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="相机B0Dn连接状态"
+                             Tag="{Binding IsCameraB0DnConnected}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="板卡8008:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="板卡8008"
+                             Tag="{Binding IsBoardCard8008Connected}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="板卡8007:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="板卡8007"
+                             Tag="{Binding IsBoardCard8007Connected}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="PLC:" VerticalAlignment="Center" Foreground="#666"/>
+                    <Ellipse Style="{StaticResource StatusLightStyle}" 
+                             ToolTip="PLC"
+                             Tag="{Binding IsPLCConnected}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
